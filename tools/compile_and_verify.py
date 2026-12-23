@@ -16,12 +16,16 @@ cv_files = [
     "main_diagrid_fullstack_software_engineer.tex",
     "main_cityfurnish_full_stack_engineer.tex",
     "main_digiaccel_learning_software_engineer.tex",
+    "main_vahan_ai_software_engineer_intern.tex",
+    "main_paypal_swe_intern.tex",
 ]
 
 cover_files = [
     "cover_diagrid_fullstack_software_engineer.tex",
     "cover_cityfurnish_full_stack_engineer.tex",
     "cover_digiaccel_learning_software_engineer.tex",
+    "cover_vahan_ai_software_engineer_intern.tex",
+    "cover_paypal_swe_intern.tex",
 ]
 
 print("=== 1. COMPILING CVs (lualatex) ===")
