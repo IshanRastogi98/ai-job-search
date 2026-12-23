@@ -62,8 +62,8 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** Next.js 16 (App Router), React 19, TypeScript, JavaScript (ES6+), Node.js, Express.js, PostgreSQL (Neon), Drizzle ORM, Docker, Cloudflare Tunnels, REST APIs, Zod, Tailwind CSS, shadcn/ui, Radix UI.
-**Moderate match areas:** Python, MongoDB, Mongoose, Firebase, Firestore, Firebase Admin SDK, Supabase, WebSockets, Redux Toolkit, Framer Motion, Google AI SDK.
+**Strong match areas:** Next.js 16 (App Router), React 19, TypeScript, JavaScript (ES6+), Node.js, Express.js, PostgreSQL (Neon), Drizzle ORM, SQL (CTEs, migrations, row-level locking), Docker (Dockerode), WSL2, Cloudflare Tunnels, REST APIs, Zod, Tailwind CSS 4, shadcn/ui, Radix UI, Vitest, Jest.
+**Moderate match areas:** Rust, Tauri v2, Upstash Redis, Python, LangGraph, LangChain (Basics), Prompt Engineering, Google AI SDK, Vercel AI SDK, scikit-learn (ML Beginner), MongoDB, Mongoose, Firebase, Firestore, Firebase Admin SDK, Supabase, WebSockets, Redux Toolkit, Framer Motion, Bash, PowerShell.
 **Weak match areas:** Legacy PHP, jQuery, Enterprise Java Spring / .NET monoliths, legacy C++ desktop GUI, Assembly, non-coding/management-only requirements.
 
 ### 2. Experience Match (0-100)

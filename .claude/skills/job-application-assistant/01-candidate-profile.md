@@ -68,17 +68,33 @@ framework_version: 1.2.0
 - Coordinated technical workflows including authentication, database integration, and deployment processes.
 - Collaborated with core team members to support scalable systems for events, quizzes, and registrations.
 
+### Virtual Intern, Ethical Hacking & Penetration Testing — C-DAC Noida (Cyber Gyan Project) (16 Jun 2025 - 31 Jul 2025)
+*Online Training Program & Virtual Internship | Centre for Development of Advanced Computing (C-DAC), Noida (A Scientific Society of MeitY, Govt. of India) | 46 days (~6.5 weeks) | Cert. No.: 1650/337184/CG/(27)/2025*
+- Completed a 6-week C-DAC (Govt. of India, MeitY) Virtual Internship and Training Program in Ethical Hacking and Penetration Testing under the Cyber Gyan Project (16 Jun - 31 Jul 2025).
+- Analyzed 9-10 network packets in Wireshark, inspecting payload data and hex dumps to distinguish plaintext from encrypted information and understand protocol structure.
+- Performed network scanning and reconnaissance with Nmap on 4-5 lab machines, covering host discovery, port scanning, and service identification to map open ports and attack surface.
+- Completed guided training on Google Advanced Search Operators (Google Dorking) to build OSINT and passive information-gathering fundamentals (guided tutorials only; no live target searches).
+- Gained foundational exposure to packet inspection, reconnaissance, and OSINT workflows used in ethical hacking and vulnerability assessment.
+- **Strict Scope Guardrails (Do NOT claim):** Do NOT claim exploitation, Metasploit, Burp Suite, decryption, Google Dorking on live targets, specific Nmap flags (`-sV`, `-O`, NSE), or real-world client engagements. Level is foundational ("hands-on exposure" and "fundamentals").
+
 ---
 
 ## Independent Projects
 
-### GPUCloud — Distributed GPU Rental Platform (2026 - Ongoing)
-*Tech Stack:* Next.js 16, React 19, TypeScript, Express, PostgreSQL (Neon), Drizzle ORM, Docker (Dockerode), Cloudflare Tunnels, JWT, Razorpay, Supabase Storage, NextAuth.js v5, Pino, Zod, Tailwind CSS, shadcn/ui, Radix UI.
-- Built a distributed platform for GPU owners to rent out idle compute time, pairing a Next.js control plane with an Express host agent.
-- Enforced strict container isolation using Docker tmpfs-backed ephemeral volumes capped at 1-2GB per session and GPU device locking to prevent cross-session VRAM contention, with atomic rollback on provisioning failure.
-- Secured host-client communication with action-scoped JWTs (60-second expiry, unique nonce), validated by custom auth middleware; exposed containers dynamically via Cloudflare Tunnels.
-- Engineered a background reaper cron enforcing 4-hour session caps and a 960-minute lifetime free-tier limit, with two-way reconciliation to reclaim orphaned containers after network partitions.
-- Integrated Razorpay payments with HMAC-SHA256 webhook verification, an in-memory token-bucket rate limiter (20 req/min per IP), and modeled relational data in PostgreSQL (Neon) via Drizzle ORM with atomic `FOR UPDATE SKIP LOCKED` queueing (0% job-collision rate under concurrent load).
+### GPUCloud — Distributed GPU/CPU Compute Platform (Jun 2026 - Dec 2026)
+*Canonical Source & STARL Kit:* [`documents/projects/gpucloud_master_pack.md`](../../../documents/projects/gpucloud_master_pack.md)  
+*Control Plane (Live):* https://gpu-cloud-pi.vercel.app/  
+*Desktop App Release (.msi):* https://github.com/IshanRastogi98/GPUCloudHost-Releases/releases  
+*Tech Stack:* Next.js 16, React 19, TypeScript, Node.js, Express, Dockerode, Docker, WSL2, PostgreSQL (Neon), Drizzle ORM, NextAuth v5, Upstash Redis, Supabase Storage, Razorpay, Cloudflare Tunnel, Tauri v2 (Rust, WiX v3.14.1), Vercel, Vitest, Jest.
+- Evolved a single-machine Python/FastAPI + SQLite prototype into a three-component platform: a Next.js 16 / React 19 control plane deployed on Vercel (48 API routes, 10 PostgreSQL tables, 13 Drizzle migrations), a TypeScript/Express/Dockerode host daemon on Windows via WSL2, and a Tauri v2 (Rust) desktop installer (3.84 MiB `.msi` with published SHA-256).
+- Removed all database credentials from the host runtime and routed every host operation through authenticated control-plane APIs, using short-lived HS256 JWTs with issuer/audience binding, action/path scoping, `kid` key rotation, and `jti` replay protection stored in PostgreSQL.
+- Built a leased batch-job lifecycle (`FOR UPDATE SKIP LOCKED` claims, expiring lease tokens bound to host ID, fenced progress and completion, cancel/drain handling, stale-lease reapers) running FFmpeg video encoding and Blender frame rendering in digest-pinned Docker runners.
+- Implemented a container sandbox policy: non-root users, all Linux capabilities dropped (`CapDrop: ["ALL"]`), `no-new-privileges`, read-only root filesystem, cgroup v2 limits (4 GiB RAM, no swap, 256 PIDs, 2 vCPUs), network-disabled batch runners, an ICC-disabled tenant bridge, `DOCKER-USER` egress rules, and loopback-bound ports (`127.0.0.1:4001` operator console), enforced by a HostConfig validator and sandbox tests.
+- Made billing and storage server-authoritative: charges derived from server-side timestamps in single-roundtrip PostgreSQL CTEs (Neon HTTP driver), a Razorpay INR/paise wallet with HMAC-SHA256 idempotent webhooks and debt-first settlement, and presigned uploads with tenant-scoped keys and atomic quota accounting.
+- Authored and ran 72 automated tests across 13 suites (44 Vitest, 28 Jest) covering JWT auth, billing, quotas, OTP/OAuth, Redis, job leases and fencing, storage reaping, sandbox policy, GPU locking, host lifecycle, and drain, all passing in local runs (Dec 2026).
+- Validated the 3.84 MiB Windows `.msi` installer on a fresh Windows 11 Azure VM (CPU-only): with WSL/virtualization features, Ubuntu, and Docker Desktop in place, the app provisioned Node.js 22, served Jupyter through a Cloudflare tunnel, completed a video-encoding job, and exited cleanly via Safe Drain.
+- Ran a three-layer live security audit (Windows, WSL2, in-container) and shipped hardened security headers on Vercel (HSTS with preload, CSP, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, Permissions-Policy).
+- **Honest Boundaries & Guardrails (§7.1):** Single-host assumptions remain (`host id = 1`, in-process GPU locks); WSL/virtualization features, Ubuntu, and Docker Desktop are manual prerequisites; GPU passthrough, Doctor output, and reboot persistence were not tested on the fresh VM. Never claim CI/CD, Kubernetes, AWS/GCP, Terraform, ML training/inference, "high availability", user counts, revenue, throughput, latency, or third-party audits.
 
 ### INSPIRE — IIIT Bhopal Club Official Website (2025)
 *Live:* https://inspire-bhopal.vercel.app  
@@ -99,22 +115,47 @@ framework_version: 1.2.0
 ## Technical Skills (Filtered by 20-Minute Quiz Rule)
 
 ### Languages & Runtimes
-- TypeScript, JavaScript (Node.js, ES6+), Python, C, C++
+- TypeScript, JavaScript (Node.js, ES6+), Python, Rust, SQL, Bash, PowerShell, C, C++
 
 ### Frontend Engineering
-- React 19, Next.js 16 (App Router), Tailwind CSS, Radix UI, shadcn/ui, Material UI, HTML5, CSS3
+- React 19, Next.js 16 (App Router), Tailwind CSS 4, Radix UI, shadcn/ui, Material UI, HTML5, CSS3, Zod
 
 ### Backend & Systems
-- Express.js, Next.js API Routes, RESTful APIs, WebSockets, Docker (Dockerode), Cloudflare Tunnels, Action-Scoped JWTs, Pino Logging
+- Express.js, Next.js API Routes, RESTful APIs, WebSockets, NextAuth v5 (credentials, Google, GitHub OAuth), JWT (HS256, `kid` rotation, `jti` replay protection), HMAC-SHA256, Pino Logging, Vercel Cron
 
 ### Databases & Cloud Storage
-- PostgreSQL (Neon), Drizzle ORM, Row-Level Locking (`FOR UPDATE SKIP LOCKED`), MongoDB, Mongoose, Firebase Firestore, Supabase Storage
+- PostgreSQL (Neon serverless), Drizzle ORM, SQL migrations, CTEs, Row-Level Locking (`FOR UPDATE SKIP LOCKED`), SQLite, Upstash Redis (`MULTI/EXEC`), Supabase Storage (presigned URLs), MongoDB, Mongoose, Firebase Firestore
 
-### Payments & Auth
-- Razorpay Checkout & HMAC-SHA256 Webhooks, NextAuth.js v5, Firebase Auth / Admin SDK, bcrypt
+### Containers, Infrastructure & Desktop
+- Docker, Dockerode, WSL2, cgroups v2, iptables (`DOCKER-USER`), Cloudflare Tunnel (`cloudflared`), NVIDIA GPU / `nvidia-smi`, FFmpeg, Blender, Tauri v2 (Rust, WebView2), WiX Toolset (MSI packaging), Vercel, Azure (VM used for installer testing)
+
+### Payments, Auth & Testing
+- Razorpay Checkout & HMAC-SHA256 Webhooks (INR/paise ledger), NextAuth.js v5, Firebase Auth / Admin SDK, bcrypt, Vitest, Jest
 
 ### Engineering Tools & AI Workflows
 - Git, GitHub, Claude Code, Vercel, Postman, Zod
+
+### AI & Machine Learning (Foundational / Applied)
+- **LLM & Agentic Tooling:** LangGraph, LangChain (Basics), Prompt Engineering, AI SDKs (Google AI SDK, Vercel AI SDK)
+- **Machine Learning (Beginner):** scikit-learn, ML Fundamentals (beginner level; do NOT claim production ML model deployment or unverified metrics)
+
+### Cybersecurity (Ordered by Strength)
+- **Tools:** Wireshark, Nmap
+- **Techniques:** Packet Analysis, Hex/Payload Inspection, Network Scanning, Port Scanning, Reconnaissance, Footprinting, OSINT Fundamentals
+- **Domains:** Ethical Hacking, Penetration Testing (Fundamentals), Network Security, Vulnerability Assessment (Basics), Information Gathering, Google Advanced Search Operators (OSINT fundamentals)
+
+---
+
+## Certifications
+- Ethical Hacking and Penetration Testing and Virtual Internship, C-DAC Noida (Cyber Gyan Project, MeitY, Govt. of India) | Jun-Jul 2025 | Cert. No. 1650/337184/CG/(27)/2025
+
+---
+
+## Cybersecurity Tailoring Rules (C-DAC)
+- **Security / SOC / VAPT roles:** Lead with the C-DAC Virtual Intern entry and use all 4-5 verified bullets.
+- **Software / Data / AI roles:** Keep one bullet plus the Cybersecurity skills line to show security awareness.
+- **Keyword mirroring:** Mirror the job description's exact terms where truthful (e.g., "packet analysis" vs. "traffic analysis", "VAPT" vs. "penetration testing").
+- **Indian PSU, government, and large-enterprise roles:** Highlight the C-DAC / MeitY credibility in the summary line.
 
 ---
 

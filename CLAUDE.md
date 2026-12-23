@@ -74,6 +74,14 @@ This repo is a job application workspace for Ishan Rastogi. All agent frameworks
 
 ---
 
+### 9. Visual Structure, Line Breaks & Anti-Dump Guardrails
+- **Never Wrap `\cventry` in `\begin{itemize}`:** Place `\cventry{...}` directly under `\section{...}`. Wrapping `\cventry` inside an outer `itemize` renders an orphan bullet dot above each entry header and breaks vertical spacing between entries. Only the outcome bullets *inside* `\cventry`'s body argument use `\begin{itemize}`.
+- **Mandatory Breaks Between Sections & Projects:** Insert `\vspace{6pt}` between sections and `\vspace{6pt}` between consecutive `\cventry` project blocks so each entry reads as a distinct visual unit rather than a continuous wall of text.
+- **Separate `Tech Stack:` from Bullets:** Follow every `\textit{Tech Stack: ...}` line with `\\[3pt]` (never `\par`, because `\cventry` is a short macro that forbids `\par`) before opening `\begin{itemize}`, and keep `Tech Stack:` to a single crisp line (core relevant tools only).
+- **Scannable Bullets (No Data Dumping):** Use `\linespread{1.08}` and `\setlength{\itemsep}{2pt}` in bullet lists. Keep bullets concise (1 line preferred, never 3-line walls) and Technical Skills to clean single-line category rows so the page has clear visual breathing room.
+
+---
+
 ## Candidate Profile Summary
 
 ### Identity & Contact
@@ -100,15 +108,27 @@ This repo is a job application workspace for Ishan Rastogi. All agent frameworks
   - Co-developed and maintained the official web platform in a 2-person core engineering team using Next.js 16 and React 19.
   - Coordinated technical workflows including authentication, database integration, and deployment processes.
   - Collaborated with core team members to support scalable systems for events, quizzes, and registrations.
+- **Virtual Intern, Ethical Hacking & Penetration Testing** (16 Jun 2025 - 31 Jul 2025) — **C-DAC Noida (Cyber Gyan Project, MeitY, Govt. of India)** (Online)
+  - Completed a 6-week C-DAC (Govt. of India, MeitY) Virtual Internship and Training Program in Ethical Hacking and Penetration Testing under the Cyber Gyan Project (Cert. No. `1650/337184/CG/(27)/2025`).
+  - Analyzed 9-10 network packets in Wireshark (payload data and hex dumps) to distinguish plaintext from encrypted information.
+  - Scanned 4-5 lab machines with Nmap (host discovery, port scanning, service identification) and completed guided tutorials on Google Advanced Search Operators (OSINT fundamentals only; no live target searches).
+  - **Scope Guardrail:** Foundational level only. Never claim exploitation, Metasploit, Burp Suite, decryption, live-target Google Dorking, specific Nmap flags (`-sV`, `-O`, NSE), or real-world client engagements.
+
+### Certifications & Cybersecurity Skills
+- **Certification:** Ethical Hacking and Penetration Testing and Virtual Internship, C-DAC Noida (Cyber Gyan Project, MeitY, Govt. of India) | Jun-Jul 2025 | Cert. No. 1650/337184/CG/(27)/2025
+- **Cybersecurity (Ordered by Strength):** Wireshark, Nmap; Packet Analysis, Hex/Payload Inspection, Network/Port Scanning, Reconnaissance, Footprinting, OSINT Fundamentals; Ethical Hacking, Penetration Testing (Fundamentals), Network Security, Vulnerability Assessment (Basics), Google Advanced Search Operators (OSINT fundamentals).
+- **AI & Machine Learning (Foundational / Applied):** LangGraph, LangChain (Basics), Prompt Engineering, AI SDKs (Google AI SDK, Vercel AI SDK), scikit-learn (Beginner in ML). Do NOT claim production ML deployment or unverified model metrics without a backed project entry.
 
 ### Independent Projects
 
-- **GPUCloud — Distributed GPU Rental Platform** (2026 - Ongoing)
-  - Next.js 16 control plane with Express host agent for compute rentals.
-  - Docker tmpfs-backed ephemeral container volumes (1-2GB cap) and GPU device locking.
-  - Action-scoped JWTs (60s expiry, unique nonce) and on-demand Cloudflare Tunnels.
-  - Background reaper cron with 4-hour session limits and 960-minute lifetime free-tier limit.
-  - Razorpay payments with HMAC-SHA256 webhook verification, 20 req/min rate limiter, and PostgreSQL (Neon) with Drizzle ORM using `FOR UPDATE SKIP LOCKED` (0% collision rate).
+- **GPUCloud — Distributed GPU/CPU Compute Platform** (Jun 2026 - Dec 2026) — Canonical pack: [`documents/projects/gpucloud_master_pack.md`](documents/projects/gpucloud_master_pack.md)
+  - Control Plane (Live): https://gpu-cloud-pi.vercel.app/ | Desktop App Release (.msi): https://github.com/IshanRastogi98/GPUCloudHost-Releases/releases
+  - Three-component platform evolved from a Python/FastAPI + SQLite prototype: Next.js 16 / React 19 control plane on Vercel (48 API routes, 10 PostgreSQL tables, 13 Drizzle migrations), no-DB-credential TypeScript/Express/Dockerode host daemon on WSL2, and Tauri v2 (Rust, WiX v3.14.1) 3.84 MiB Windows `.msi` installer.
+  - Scoped HS256 JWT host auth (`iss`/`aud` binding, `kid` rotation, `jti` replay protection in PostgreSQL); leased/fenced batch jobs (`FOR UPDATE SKIP LOCKED`, FFmpeg & Blender digest-pinned Docker runners).
+  - Container sandbox policy (non-root, `CapDrop: ["ALL"]`, `no-new-privileges`, read-only rootfs, cgroup v2: 4 GiB RAM, 256 PIDs, 2 vCPUs, `--network none` batch / ICC-disabled bridge, `DOCKER-USER` egress rules, loopback console `127.0.0.1:4001`, Cloudflare Tunnel).
+  - Server-authoritative billing via single-roundtrip PostgreSQL CTEs (Neon HTTP driver), Razorpay INR/paise wallet with HMAC-SHA256 idempotent webhooks and debt-first settlement, Upstash Redis (`MULTI/EXEC`), Supabase Storage presigned uploads.
+  - Proof: 72 passing automated tests across 13 suites (44 Vitest, 28 Jest), 3-layer live security audit, hardened Vercel security headers, and fresh Windows 11 Azure VM install test (CPU-only; GPU passthrough, reboot persistence, and Doctor output not yet verified on fresh VM).
+  - **Strict Guardrails (§7.1):** Never claim CI/CD, Kubernetes, AWS/GCP, Terraform, ML training/inference, throughput/latency/user/revenue numbers, or unverified GPU passthrough.
 - **INSPIRE Club Official Website** (2025)
   - Official web portal for IIIT Bhopal technical club (inspire-bhopal.vercel.app) using Next.js 16 and React 19.
   - Firebase Auth/Admin SDK, Firestore, Cloudinary, automated time-bound quiz workflows, and SSR SEO.

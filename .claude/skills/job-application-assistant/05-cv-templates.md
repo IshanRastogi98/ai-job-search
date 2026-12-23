@@ -73,6 +73,12 @@ Expected output: `Output written on main_<company>_<role>.pdf (1 page, ...)`. An
   `Bhopal, Madhya Pradesh, India | +91-9451116684 | ishanrastogi987654321@gmail.com | LinkedIn | GitHub`
 - **Subtle Link Styling:** Configure `\hypersetup{colorlinks=true, urlcolor=black}` (or a dark slate/navy matching the heading accent) instead of bright default blue (`urlcolor=blue`), keeping the links clickable without visual clutter.
 
+### 8. Visual Structure, Line Breaks & Anti-Dump Guardrails
+- **Never Wrap `\cventry` in `\begin{itemize}`:** Place `\cventry{...}` directly under `\section{...}`. Wrapping `\cventry` inside an outer `itemize` renders an orphan bullet dot above each entry header and breaks vertical spacing between entries. Only the outcome bullets *inside* `\cventry`'s body argument use `\begin{itemize}`.
+- **Mandatory Breaks Between Sections & Projects:** Insert `\vspace{6pt}` between sections and `\vspace{6pt}` between consecutive `\cventry` project blocks so each entry reads as a distinct visual unit rather than a continuous wall of text.
+- **Separate `Tech Stack:` from Bullets:** Follow every `\textit{Tech Stack: ...}` line with `\\[3pt]` (never `\par`, because `\cventry` is a short macro that forbids `\par`) before opening `\begin{itemize}`, and keep `Tech Stack:` to a single crisp line (core relevant tools only).
+- **Scannable Bullets (No Data Dumping):** Use `\linespread{1.08}` and `\setlength{\itemsep}{2pt}` in bullet lists. Keep bullets concise (1 line preferred, never 3-line walls) and Technical Skills to clean single-line category rows so the page has clear visual breathing room.
+
 ## Document Structure (Strict 1-Page Standard)
 
 ```latex

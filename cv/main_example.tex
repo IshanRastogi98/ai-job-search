@@ -68,15 +68,21 @@
 \vspace{1pt}
 \begin{itemize}
 
-\item \textbf{Frontend Engineering}: React 19, Next.js 16 (App Router), TypeScript, Tailwind CSS, Radix UI, shadcn/ui, Material UI, Vite, Framer Motion, GSAP, Responsive Design \& Accessibility.
+\item \textbf{Languages \& Core CS}: TypeScript, JavaScript (ES6+), Python, Rust, SQL, Bash, PowerShell, C, C++, Data Structures, Algorithms, System Design.
 
-\item \textbf{Backend \& APIs}: Node.js, Express.js, Next.js API Routes, RESTful APIs, WebSockets, Pino logging, Clean Architecture.
+\item \textbf{Frontend Engineering}: React 19, Next.js 16 (App Router), Tailwind CSS 4, Radix UI, shadcn/ui, Material UI, Zod, Responsive Design.
 
-\item \textbf{Databases \& Storage}: PostgreSQL (Neon), Drizzle ORM, MongoDB, Mongoose, Firebase Firestore, Supabase Storage, Atomic Row Locking (\texttt{FOR UPDATE SKIP LOCKED}).
+\item \textbf{Backend \& APIs}: Node.js, Express.js, Next.js API Routes, REST API design, WebSockets, NextAuth v5 (credentials, Google, GitHub OAuth), JWT (HS256, \texttt{kid} rotation, \texttt{jti} replay protection), HMAC-SHA256, Pino, Vercel Cron.
 
-\item \textbf{Security \& Infrastructure}: Docker (Dockerode), Ephemeral Sandbox Isolation, Cloudflare Tunnels, Action-Scoped JWTs, NextAuth.js (v5), HMAC-SHA256 Verification, Multi-tier Rate Limiting.
+\item \textbf{Databases \& Storage}: PostgreSQL (Neon serverless), Drizzle ORM, SQL migrations, CTEs, Row-Level Locking (\texttt{FOR UPDATE SKIP LOCKED}), SQLite, Upstash Redis, Supabase Storage (presigned URLs), MongoDB, Mongoose, Firebase Firestore.
 
-\item \textbf{Languages \& Core CS}: TypeScript, JavaScript (ES6+), Python, C, C++, Java, C\#, Data Structures, Algorithms, System Design.
+\item \textbf{Containers, Infra \& Desktop}: Docker, Dockerode, WSL2, cgroups v2, iptables (\texttt{DOCKER-USER}), Cloudflare Tunnel (\texttt{cloudflared}), NVIDIA GPU/\texttt{nvidia-smi}, FFmpeg, Blender, Tauri v2 (Rust, WebView2), WiX Toolset (MSI), Vercel, Azure (test VM).
+
+\item \textbf{Payments \& Testing}: Razorpay (webhooks, INR/paise ledger), Vitest, Jest, Claude Code, Git, GitHub, Postman.
+
+\item \textbf{Cybersecurity}: Wireshark, Nmap, Packet Analysis, Hex/Payload Inspection, Network/Port Scanning, Reconnaissance, Footprinting, Penetration Testing (Fundamentals), Network Security, Vulnerability Assessment (Basics), Google Advanced Search Operators (OSINT fundamentals).
+
+\item \textbf{AI \& Machine Learning}: LangGraph, LangChain (Basics), Prompt Engineering, Google AI SDK, Vercel AI SDK, scikit-learn (ML Beginner).
 
 \end{itemize}
 
@@ -88,13 +94,15 @@
 \vspace{3pt}
 \begin{itemize}
 
-\item{\cventry{2026-Ongoing}{GPUCloud --- Distributed GPU Rental Platform}{Personal Project}{}{}{\vspace{1pt}
+\item{\cventry{Jun 2026-Dec 2026}{GPUCloud --- Distributed GPU/CPU Compute Platform}{\urlstyle{same}\href{https://gpu-cloud-pi.vercel.app/}{Control Plane} \textbar\ \href{https://github.com/IshanRastogi98/GPUCloudHost-Releases/releases}{Desktop App Release (.msi)}}{}{}{\vspace{1pt}
+\textit{Next.js 16, React 19, TypeScript, Node.js, Express, Dockerode, WSL2, PostgreSQL (Neon), Drizzle ORM, Upstash Redis, Supabase Storage, Razorpay, Tauri v2 (Rust), Vercel, Vitest, Jest.}\\[2pt]
 \begin{itemize}
-    \item {Built a distributed platform for GPU owners to rent out idle compute time, pairing a Next.js control plane with an Express-based host agent.}
-    \item {Enforced strict container isolation using Docker tmpfs-backed ephemeral volumes capped at 1-2GB per session and GPU device locking, with atomic rollback on provisioning failure.}
-    \item {Secured host-client communication with action-scoped JWTs (60-second expiry, unique nonce), validated by custom auth middleware; exposed containers dynamically via Cloudflare Tunnels.}
-    \item {Engineered a background reaper cron enforcing 4-hour session caps and a 960-minute lifetime free-tier limit, with two-way reconciliation to reclaim orphaned containers after network partitions.}
-    \item {Integrated Razorpay payments with HMAC-SHA256 webhook verification, an in-memory token-bucket rate limiter (20/min per IP), and modeled relational data in PostgreSQL (Neon) via Drizzle ORM with atomic \texttt{FOR UPDATE SKIP LOCKED} queueing (0\% job collision rate).}
+    \item {Evolved a single-machine Python/FastAPI + SQLite prototype into a three-component platform: a Vercel-deployed Next.js 16 control plane (48 API routes, 10 PostgreSQL tables, 13 Drizzle migrations), a TypeScript/Express/Dockerode host daemon on WSL2, and a Tauri v2 (Rust) Windows installer (3.84 MiB .msi with published SHA-256).}
+    \item {Removed all database credentials from the host runtime and routed every host operation through authenticated control-plane APIs using short-lived HS256 JWTs with issuer/audience binding, action/path scoping, \texttt{kid} key rotation, and \texttt{jti} replay protection stored in PostgreSQL.}
+    \item {Built a leased batch-job lifecycle (\texttt{FOR UPDATE SKIP LOCKED} claims, expiring lease tokens bound to host ID, fenced progress and completion, cancel/drain handling, stale-lease reapers) running FFmpeg video encoding and Blender frame rendering in digest-pinned Docker runners.}
+    \item {Implemented a container sandbox policy (non-root, \texttt{CapDrop: ["ALL"]}, \texttt{no-new-privileges}, read-only rootfs, cgroup v2 limits: 4 GiB RAM, 256 PIDs, 2 vCPUs, network-disabled batch runners, ICC-disabled tenant bridge, loopback-bound ports), validated by a three-layer live audit.}
+    \item {Made billing and storage server-authoritative using single-roundtrip PostgreSQL CTEs (Neon HTTP driver), a Razorpay INR/paise wallet with HMAC-SHA256 idempotent webhooks and debt-first settlement, and presigned uploads with tenant-scoped keys and atomic quota accounting.}
+    \item {Authored 72 passing automated tests across 13 suites (44 Vitest, 28 Jest), shipped hardened security headers on Vercel, and validated the installer on a fresh Windows 11 Azure VM (CPU-only) through Cloudflare Tunnel, Jupyter, video encoding, and Safe Drain.}
 \end{itemize}}}
 
 \vspace{3pt}
@@ -130,6 +138,16 @@
     \item {Collaborated with core team members to support scalable systems for campus-wide technical events, quizzes, and registrations.}
 \end{itemize}}}
 
+\vspace{3pt}
+
+\item{\cventry{Jun 2025-Jul 2025}{Virtual Intern, Ethical Hacking \& Penetration Testing}{C-DAC Noida (Cyber Gyan Project)}{Online (MeitY, Govt. of India)}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Completed a 6-week C-DAC (Govt. of India, MeitY) Virtual Internship and Training Program in Ethical Hacking and Penetration Testing (16 Jun - 31 Jul 2025, Cert. No. 1650/337184/CG/(27)/2025).}
+    \item {Analyzed 9-10 network packets in Wireshark, inspecting payload data and hex dumps to distinguish plaintext from encrypted information and understand protocol structure.}
+    \item {Performed network scanning and reconnaissance with Nmap on 4-5 lab machines, covering host discovery, port scanning, and service identification to map open ports and attack surface.}
+    \item {Completed guided training on Google Advanced Search Operators (Google Dorking) to build OSINT and passive information-gathering fundamentals.}
+\end{itemize}}}
+
 \end{itemize}
 
 % ============================================================
@@ -160,6 +178,12 @@ Key Coursework: Data Structures \& Algorithms, Object-Oriented Programming, Data
 % ============================================================
 %     HONORS AND AWARDS
 % ============================================================
+
+\section{Certifications}
+\vspace{1pt}
+\begin{itemize}
+\item{Ethical Hacking and Penetration Testing and Virtual Internship, C-DAC Noida (Cyber Gyan Project, MeitY, Govt. of India) \textbar\ Jun-Jul 2025 \textbar\ Cert. No. 1650/337184/CG/(27)/2025}
+\end{itemize}
 
 \section{Honors and Awards}
 \vspace{1pt}
